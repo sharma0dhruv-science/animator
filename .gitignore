@@ -1,3 +1,4 @@
 .provenance/
 .provenance-manifest
 *.zip
+build/dev/javascript/*/priv
