@@ -23,7 +23,7 @@ import shape.{type Path}
 
 /// Your app's public address, once you've deployed it in Problem 13, such as
 /// "https://your-username.github.io/animator/".
-pub const public_url = ""
+pub const public_url = "https://sharma0dhruv-science.github.io/animator/"
 
 /// Set to True if you would like your app's URL included in the course gallery.
 pub const include_app_in_gallery = False
@@ -38,7 +38,8 @@ pub const include_video_in_gallery = False
 const path_color = "#e8d8b0"
 
 /// The code a new drawing starts with.
-const new_drawing_code = "fn draw(shape_slider: Int) -> List(Path) {\n  [Path(Line(Point(0, 0), Point(100, 100)), 0, 10, 2)]\n}\n"
+const new_drawing_code =
+  "fn draw(shape_slider: Int) -> List(Path) {\n  [Path(Line(Point(0, 0), Point(100, 100)), 0, 10, 2)]\n}\n"
 
 /// The value of the menu option that creates a new drawing. No drawing can have
 /// this name, since a blank name cancels creating one.

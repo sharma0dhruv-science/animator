@@ -162,7 +162,7 @@ const new_drawing_option = "";
  * Your app's public address, once you've deployed it in Problem 13, such as
  * "https://your-username.github.io/animator/".
  */
-export const public_url = "";
+export const public_url = "https://sharma0dhruv-science.github.io/animator/";
 
 /**
  * Set to True if you would like your app's URL included in the course gallery.
@@ -689,15 +689,15 @@ export function main() {
       "let_assert",
       FILEPATH,
       "app",
-      403,
+      404,
       "main",
       "Pattern match failed, no pattern matched the value.",
       {
         value: $,
-        start: 13094,
-        end: 13143,
-        pattern_start: 13105,
-        pattern_end: 13110
+        start: 13144,
+        end: 13193,
+        pattern_start: 13155,
+        pattern_end: 13160
       }
     )
   }
