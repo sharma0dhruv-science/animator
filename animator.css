@@ -198,3 +198,54 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   height: min(100cqw, 100cqh);
 }
 
+
+/* ── Right column: control panel above the animation ────────────────────── */
+
+/* Fill the space beside the code column, stacking the controls above the
+   canvas area, which takes all the remaining height. */
+.right-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.right-col .canvas-area { min-height: 0; }
+
+/* The bar of controls: the drawing menu, sliders, and buttons. */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  padding: 10px 16px;
+  background: #16162c;
+  border-bottom: 1px solid #3a3a5e;
+}
+.control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.control-label {
+  color: #8a8ab0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.control-value {
+  min-width: 3.5em;
+  font-variant-numeric: tabular-nums;
+  color: #e8d8b0;
+}
+.control input[type="range"] {
+  width: 140px;
+  accent-color: #c8a2ff;
+}
+.controls select {
+  background: #2a2a4a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  padding: 5px 8px;
+  font: inherit;
+}
