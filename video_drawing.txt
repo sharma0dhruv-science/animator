@@ -1,0 +1,36 @@
+fn draw(shape_slider: Int) -> List(Path) {
+  let planets = 2 + shape_slider / 20
+  list.flatten([
+    [Path(Colored(Filled(Circle(Point(0, 0), 70), Rgb(255, 190, 60)), Rgb(255, 120, 40)), 0, 10, 6)],
+    rays(0, 12),
+    orbits(1, planets, shape_slider),
+  ])
+}
+
+fn rays(i: Int, n: Int) -> List(Path) {
+  case i == n {
+    True -> []
+    False -> {
+      let angle = i * 360 / n
+      let ray = Curve(polar(Point(0, 0), 85, angle), polar(Point(0, 0), 105, angle + 15), polar(Point(0, 0), 125, angle))
+      [Path(Colored(ray, Hsl(30 + i * 3, 100, 60)), 10, 16, 4), ..rays(i + 1, n)]
+    }
+  }
+}
+
+fn orbits(i: Int, n: Int, twist: Int) -> List(Path) {
+  case i > n {
+    True -> []
+    False -> {
+      let r = 100 + i * 50
+      let angle = i * 75 + twist * i
+      let t = 16 + i * 6
+      [
+        Path(Colored(Dashed(Circle(Point(0, 0), r), 8), Rgb(90, 100, 150)), t, t + 8, 2),
+        Path(Colored(Arc(Point(0, 0), r, angle - 60, angle), Hsl(i * 50, 80, 70)), t + 4, t + 10, 5),
+        Path(Filled(Circle(polar(Point(0, 0), r, angle), 12 + i * 2), Hsl(i * 50, 80, 60)), t + 8, t + 12, 2),
+        ..orbits(i + 1, n, twist)
+      ]
+    }
+  }
+}

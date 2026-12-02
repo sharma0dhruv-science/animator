@@ -1,0 +1,43 @@
+Extension: Shapes, Color, and Fill
+
+Before this extension, every drawing was made of straight Lines, all drawn in the
+same color. This extension adds curved and closed shapes, a way for the draw
+function to choose its own colors, fills and dashes, and a few math built-ins
+that make round drawings easy to write. Point, Line, and Path are unchanged; every
+new feature is a new Shape variant (and a matching constructor in evaluator.gleam),
+so existing drawings keep working exactly as before.
+
+New shapes (each is animated by the pen tracing its outline, like a Line):
+- Circle(center, radius): the pen starts at the rightmost point and goes around.
+- Arc(center, radius, from, to): part of a circle, from angle `from` to angle `to`
+  in degrees (0 = right, 90 = down, since y grows downward). If `to` < `from`,
+  the pen travels the other way.
+- Curve(start, control, end): a smooth quadratic Bezier curve that leaves `start`
+  heading toward `control` and bends into `end`.
+- Polygon(points): a closed outline through a list of Points, which returns to
+  the first point at the end.
+
+Colors are values made with two new constructors:
+- Rgb(r, g, b), each 0-255.
+- Hsl(h, s, l): hue in degrees (wraps around), saturation and lightness in percent.
+  Hsl makes rainbows easy: Hsl(i * 30, 80, 60) changes hue as i grows.
+
+Style wrappers are Shapes that hold another Shape, so they can be nested:
+- Colored(shape, color): stroke the inner shape in that color.
+- Filled(shape, color): also fill the inside of the shape. The fill fades in
+  as the pen draws the outline, reaching full strength when the outline closes.
+  The outline is drawn in the fill color unless an outer Colored overrides it,
+  e.g. Colored(Filled(Circle(c, 50), Rgb(255, 0, 0)), Rgb(255, 255, 255)).
+- Dashed(shape, dash): draw the outline as dashes `dash` units long.
+Paths with no Colored or Filled wrapper still use the app's default color.
+
+New built-ins for round drawings (all work in whole degrees and Ints):
+- sin(degrees, r) and cos(degrees, r): r times the sine or cosine, rounded.
+- polar(center, r, degrees): the Point at distance r from center in that direction.
+
+Mistakes give clear errors: a color must be an Rgb or Hsl, a Polygon needs a
+list of at least two Points, and a radius can't be negative.
+
+The drawing library gains example drawings (a flower, a rainbow spiral, and a
+night sky) that show off all the new shapes and styles, and they are added to
+a browser's saved library even if it was created before the extension.
